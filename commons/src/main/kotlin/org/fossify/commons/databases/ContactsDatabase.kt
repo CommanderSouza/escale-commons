@@ -26,11 +26,12 @@ abstract class ContactsDatabase : RoomDatabase() {
     abstract fun GroupsDao(): GroupsDao
 
     companion object {
+        @Volatile
         private var db: ContactsDatabase? = null
 
         fun getInstance(context: Context): ContactsDatabase {
             if (db == null) {
-                synchronized(ContactsDatabase::class) {
+                synchronized(this) {
                     if (db == null) {
                         db = Room.databaseBuilder(context.applicationContext, ContactsDatabase::class.java, "local_contacts.db")
                             .addCallback(object : Callback() {
