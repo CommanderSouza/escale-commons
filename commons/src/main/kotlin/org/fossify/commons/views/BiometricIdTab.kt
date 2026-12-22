@@ -4,9 +4,9 @@ import android.content.Context
 import android.util.AttributeSet
 import androidx.biometric.auth.AuthPromptHost
 import androidx.constraintlayout.widget.ConstraintLayout
+import org.fossify.commons.R
 import org.fossify.commons.databinding.TabBiometricIdBinding
 import org.fossify.commons.extensions.*
-import org.fossify.commons.helpers.DARK_GREY
 import org.fossify.commons.interfaces.HashListener
 import org.fossify.commons.interfaces.SecurityTab
 
@@ -18,13 +18,8 @@ class BiometricIdTab(context: Context, attrs: AttributeSet) : ConstraintLayout(c
         super.onFinishInflate()
         binding = TabBiometricIdBinding.bind(this)
         context.updateTextColors(binding.biometricLockHolder)
-        val textColor = if (context.isWhiteTheme()) {
-            DARK_GREY
-        } else {
-            context.getProperPrimaryColor().getContrastColor()
-        }
 
-        binding.openBiometricDialog.setTextColor(textColor)
+        binding.openBiometricDialog.setTextColor(context.getColor(R.color.escale_on_primary))
         binding.openBiometricDialog.setOnClickListener {
             biometricPromptHost.activity?.showBiometricPrompt(successCallback = hashListener::receivedHash)
         }

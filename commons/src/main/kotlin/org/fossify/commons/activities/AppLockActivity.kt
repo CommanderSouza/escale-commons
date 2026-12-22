@@ -82,7 +82,7 @@ class AppLockActivity : EdgeToEdgeActivity(), HashListener {
     }
 
     private fun setupTheme() {
-        setTheme(getThemeId(showTransparentTop = true))
+        setTheme(getThemeId())
         with(getProperBackgroundColor()) {
             window.decorView.setBackgroundColor(this)
         }

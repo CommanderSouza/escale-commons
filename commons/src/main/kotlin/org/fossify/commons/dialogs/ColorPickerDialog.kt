@@ -35,7 +35,6 @@ import androidx.core.view.updateLayoutParams
 import org.fossify.commons.R
 import org.fossify.commons.compose.alert_dialog.AlertDialogState
 import org.fossify.commons.compose.alert_dialog.DialogSurface
-import org.fossify.commons.compose.alert_dialog.dialogBorder
 import org.fossify.commons.compose.alert_dialog.rememberAlertDialogState
 import org.fossify.commons.compose.extensions.MyDevices
 import org.fossify.commons.compose.extensions.config
@@ -78,7 +77,7 @@ class ColorPickerDialog(
 ) {
     private val baseConfig = activity.baseConfig
     private val currentColorHsv = Hsv(FloatArray(3))
-    private val backgroundColor = baseConfig.backgroundColor
+    private val backgroundColor = activity.getDialogBackgroundColor()
     private var wasDimmedBackgroundRemoved = false
     private var dialog: AlertDialog? = null
     private val binding = DialogColorPickerBinding.inflate(activity.layoutInflater, null, false)
@@ -158,8 +157,7 @@ fun ColorPickerAlertDialog(
     var wasDimmedBackgroundRemoved by remember { mutableStateOf(false) }
 
     AlertDialog(
-        modifier = modifier
-            .dialogBorder(),
+        modifier = modifier,
         onDismissRequest = alertDialogState::hide,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
@@ -187,7 +185,7 @@ fun ColorPickerAlertDialog(
 
                     init(
                         color = color,
-                        backgroundColor = context.config.backgroundColor,
+                        backgroundColor = context.getDialogBackgroundColor(),
                         recentColors = context.config.colorPickerRecentColors,
                         hsv = currentColorHsv,
                         currentColorCallback = {

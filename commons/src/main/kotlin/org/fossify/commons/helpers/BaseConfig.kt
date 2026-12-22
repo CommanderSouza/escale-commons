@@ -29,18 +29,6 @@ open class BaseConfig(val context: Context) {
         get() = prefs.getInt(APP_RUN_COUNT, 0)
         set(appRunCount) = prefs.edit().putInt(APP_RUN_COUNT, appRunCount).apply()
 
-    var supportPromptFirstLaunchTimestamp: Long
-        get() = prefs.getLong(SUPPORT_PROMPT_FIRST_LAUNCH_TIMESTAMP, 0L)
-        set(timestamp) = prefs.edit().putLong(SUPPORT_PROMPT_FIRST_LAUNCH_TIMESTAMP, timestamp).apply()
-
-    var wasRatePromptShown: Boolean
-        get() = prefs.getBoolean(WAS_RATE_PROMPT_SHOWN, prefs.getBoolean(WAS_RATE_PROMPT_ACCEPTED, false))
-        set(wasShown) = prefs.edit().putBoolean(WAS_RATE_PROMPT_SHOWN, wasShown).apply()
-
-    var wasDonationPromptShown: Boolean
-        get() = prefs.getBoolean(WAS_DONATION_PROMPT_SHOWN, false)
-        set(wasShown) = prefs.edit().putBoolean(WAS_DONATION_PROMPT_SHOWN, wasShown).apply()
-
     var lastVersion: Int
         get() = prefs.getInt(LAST_VERSION, 0)
         set(lastVersion) = prefs.edit().putInt(LAST_VERSION, lastVersion).apply()
@@ -97,64 +85,13 @@ open class BaseConfig(val context: Context) {
 
     private fun getDefaultInternalPath() = if (prefs.contains(INTERNAL_STORAGE_PATH)) "" else context.getInternalStoragePath()
 
-    var textColor: Int
-        get() = prefs.getInt(TEXT_COLOR, ContextCompat.getColor(context, R.color.default_text_color))
-        set(textColor) = prefs.edit().putInt(TEXT_COLOR, textColor).apply()
-
-    var backgroundColor: Int
-        get() = prefs.getInt(BACKGROUND_COLOR, ContextCompat.getColor(context, R.color.default_background_color))
-        set(backgroundColor) = prefs.edit().putInt(BACKGROUND_COLOR, backgroundColor).apply()
-
-    var primaryColor: Int
-        get() = prefs.getInt(PRIMARY_COLOR, ContextCompat.getColor(context, R.color.default_primary_color))
-        set(primaryColor) = prefs.edit().putInt(PRIMARY_COLOR, primaryColor).apply()
-
-    var accentColor: Int
-        get() = prefs.getInt(ACCENT_COLOR, ContextCompat.getColor(context, R.color.default_accent_color))
-        set(accentColor) = prefs.edit().putInt(ACCENT_COLOR, accentColor).apply()
-
     var lastHandledShortcutColor: Int
         get() = prefs.getInt(LAST_HANDLED_SHORTCUT_COLOR, 1)
         set(lastHandledShortcutColor) = prefs.edit().putInt(LAST_HANDLED_SHORTCUT_COLOR, lastHandledShortcutColor).apply()
 
-    var appIconColor: Int
-        get() = prefs.getInt(APP_ICON_COLOR, ContextCompat.getColor(context, R.color.default_app_icon_color))
-        set(appIconColor) {
-            isUsingModifiedAppIcon = appIconColor != ContextCompat.getColor(context, R.color.color_primary)
-            prefs.edit().putInt(APP_ICON_COLOR, appIconColor).apply()
-        }
-
-    var lastIconColor: Int
-        get() = prefs.getInt(LAST_ICON_COLOR, ContextCompat.getColor(context, R.color.color_primary))
-        set(lastIconColor) = prefs.edit().putInt(LAST_ICON_COLOR, lastIconColor).apply()
-
-    var customTextColor: Int
-        get() = prefs.getInt(CUSTOM_TEXT_COLOR, textColor)
-        set(customTextColor) = prefs.edit().putInt(CUSTOM_TEXT_COLOR, customTextColor).apply()
-
-    var customBackgroundColor: Int
-        get() = prefs.getInt(CUSTOM_BACKGROUND_COLOR, backgroundColor)
-        set(customBackgroundColor) = prefs.edit().putInt(CUSTOM_BACKGROUND_COLOR, customBackgroundColor).apply()
-
-    var customPrimaryColor: Int
-        get() = prefs.getInt(CUSTOM_PRIMARY_COLOR, primaryColor)
-        set(customPrimaryColor) = prefs.edit().putInt(CUSTOM_PRIMARY_COLOR, customPrimaryColor).apply()
-
-    var customAccentColor: Int
-        get() = prefs.getInt(CUSTOM_ACCENT_COLOR, accentColor)
-        set(customAccentColor) = prefs.edit().putInt(CUSTOM_ACCENT_COLOR, customAccentColor).apply()
-
-    var customAppIconColor: Int
-        get() = prefs.getInt(CUSTOM_APP_ICON_COLOR, appIconColor)
-        set(customAppIconColor) = prefs.edit().putInt(CUSTOM_APP_ICON_COLOR, customAppIconColor).apply()
-
     var widgetBgColor: Int
         get() = prefs.getInt(WIDGET_BG_COLOR, ContextCompat.getColor(context, R.color.default_widget_bg_color))
         set(widgetBgColor) = prefs.edit().putInt(WIDGET_BG_COLOR, widgetBgColor).apply()
-
-    var widgetTextColor: Int
-        get() = prefs.getInt(WIDGET_TEXT_COLOR, ContextCompat.getColor(context, R.color.default_widget_text_color))
-        set(widgetTextColor) = prefs.edit().putInt(WIDGET_TEXT_COLOR, widgetTextColor).apply()
 
     // hidden folder visibility protection
     var isHiddenPasswordProtectionOn: Boolean
@@ -247,19 +184,6 @@ open class BaseConfig(val context: Context) {
 
     val wasUseEnglishToggledFlow = ::wasUseEnglishToggled.asFlowNonNull()
 
-    var isGlobalThemeEnabled: Boolean
-        get() = prefs.getBoolean(IS_GLOBAL_THEME_ENABLED, false)
-        set(isGlobalThemeEnabled) = prefs.edit().putBoolean(IS_GLOBAL_THEME_ENABLED, isGlobalThemeEnabled).apply()
-
-    var isSystemThemeEnabled: Boolean
-        get() = prefs.getBoolean(IS_SYSTEM_THEME_ENABLED, isSPlus())
-        set(isSystemThemeEnabled) = prefs.edit().putBoolean(IS_SYSTEM_THEME_ENABLED, isSystemThemeEnabled).apply()
-
-    var wasCustomThemeSwitchDescriptionShown: Boolean
-        get() = prefs.getBoolean(WAS_CUSTOM_THEME_SWITCH_DESCRIPTION_SHOWN, false)
-        set(wasCustomThemeSwitchDescriptionShown) = prefs.edit().putBoolean(WAS_CUSTOM_THEME_SWITCH_DESCRIPTION_SHOWN, wasCustomThemeSwitchDescriptionShown)
-            .apply()
-
     var showInfoBubble: Boolean
         get() = prefs.getBoolean(SHOW_INFO_BUBBLE, true)
         set(showInfoBubble) = prefs.edit().putBoolean(SHOW_INFO_BUBBLE, showInfoBubble).apply()
@@ -291,10 +215,6 @@ open class BaseConfig(val context: Context) {
     }
 
     fun hasCustomSorting(path: String) = prefs.contains(SORT_FOLDER_PREFIX + path.lowercase(Locale.getDefault()))
-
-    var hadThankYouInstalled: Boolean
-        get() = prefs.getBoolean(HAD_THANK_YOU_INSTALLED, false)
-        set(hadThankYouInstalled) = prefs.edit().putBoolean(HAD_THANK_YOU_INSTALLED, hadThankYouInstalled).apply()
 
     var skipDeleteConfirmation: Boolean
         get() = prefs.getBoolean(SKIP_DELETE_CONFIRMATION, false)
@@ -351,10 +271,6 @@ open class BaseConfig(val context: Context) {
         get() = prefs.getString(YOUR_ALARM_SOUNDS, "")!!
         set(yourAlarmSounds) = prefs.edit().putString(YOUR_ALARM_SOUNDS, yourAlarmSounds).apply()
 
-    var isUsingModifiedAppIcon: Boolean
-        get() = prefs.getBoolean(IS_USING_MODIFIED_APP_ICON, false)
-        set(isUsingModifiedAppIcon) = prefs.edit().putBoolean(IS_USING_MODIFIED_APP_ICON, isUsingModifiedAppIcon).apply()
-
     var appId: String
         get() = prefs.getString(APP_ID, "")!!
         set(appId) = prefs.edit().putString(APP_ID, appId).apply()
@@ -367,26 +283,9 @@ open class BaseConfig(val context: Context) {
         get() = prefs.getInt(WIDGET_ID_TO_MEASURE, 0)
         set(widgetIdToMeasure) = prefs.edit().putInt(WIDGET_ID_TO_MEASURE, widgetIdToMeasure).apply()
 
-    var wasOrangeIconChecked: Boolean
-        get() = prefs.getBoolean(WAS_ORANGE_ICON_CHECKED, false)
-        set(wasOrangeIconChecked) = prefs.edit().putBoolean(WAS_ORANGE_ICON_CHECKED, wasOrangeIconChecked).apply()
-
     var wasAppOnSDShown: Boolean
         get() = prefs.getBoolean(WAS_APP_ON_SD_SHOWN, false)
         set(wasAppOnSDShown) = prefs.edit().putBoolean(WAS_APP_ON_SD_SHOWN, wasAppOnSDShown).apply()
-
-    var wasBeforeAskingShown: Boolean
-        get() = prefs.getBoolean(WAS_BEFORE_ASKING_SHOWN, false)
-        set(wasBeforeAskingShown) = prefs.edit().putBoolean(WAS_BEFORE_ASKING_SHOWN, wasBeforeAskingShown).apply()
-
-    var wasAppIconCustomizationWarningShown: Boolean
-        get() = prefs.getBoolean(WAS_APP_ICON_CUSTOMIZATION_WARNING_SHOWN, false)
-        set(wasAppIconCustomizationWarningShown) = prefs.edit().putBoolean(WAS_APP_ICON_CUSTOMIZATION_WARNING_SHOWN, wasAppIconCustomizationWarningShown)
-            .apply()
-
-    var appSideloadingStatus: Int
-        get() = prefs.getInt(APP_SIDELOADING_STATUS, SIDELOADING_UNCHECKED)
-        set(appSideloadingStatus) = prefs.edit().putInt(APP_SIDELOADING_STATUS, appSideloadingStatus).apply()
 
     var dateFormat: String
         get() = prefs.getString(DATE_FORMAT, getDefaultDateFormat())!!

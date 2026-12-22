@@ -2,116 +2,82 @@ package org.fossify.commons.compose.theme
 
 import android.content.Context
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.material3.LocalRippleConfiguration
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RippleConfiguration
+import androidx.compose.material3.Typography
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.Typeface
+import org.fossify.commons.R
 import org.fossify.commons.compose.extensions.config
-import org.fossify.commons.compose.theme.model.Theme
-import org.fossify.commons.compose.theme.model.Theme.Companion.systemDefaultMaterialYou
-import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.helpers.FONT_TYPE_CUSTOM
 import org.fossify.commons.helpers.FONT_TYPE_MONOSPACE
 import org.fossify.commons.helpers.FontHelper
-import org.fossify.commons.helpers.isSPlus
 
 @Composable
-internal fun Theme(
-    theme: Theme = systemDefaultMaterialYou(),
-    content: @Composable () -> Unit,
-) {
+internal fun Theme(content: @Composable () -> Unit) {
     val view = LocalView.current
     val context = LocalContext.current
-    val configuration = LocalConfiguration.current
-    val baseConfig = remember { context.config }
-    val isSystemInDarkTheme = isSystemInDarkTheme()
-
-    val colorScheme = if (!view.isInEditMode) {
-        when {
-            theme is Theme.SystemDefaultMaterialYou && isSPlus() -> {
-                if (isSystemInDarkTheme) {
-                    dynamicDarkColorScheme(context)
-                } else {
-                    dynamicLightColorScheme(context)
-                }
-            }
-
-            theme is Theme.Custom && theme.backgroundColor.isLitWell() -> lightColorScheme(
-                primary = theme.primaryColor,
-                onPrimary = Color(theme.primaryColorInt.getContrastColor()),
-                surface = theme.backgroundColor,
-                onSurface = theme.textColor,
-                surfaceVariant = theme.backgroundColor
-            )
-
-            theme is Theme.Custom -> darkColorScheme(
-                primary = theme.primaryColor,
-                onPrimary = Color(theme.primaryColorInt.getContrastColor()),
-                surface = theme.backgroundColor,
-                onSurface = theme.textColor,
-                surfaceVariant = theme.backgroundColor
-            )
-
-            theme is Theme.Dark -> darkColorScheme(
-                primary = theme.primaryColor,
-                onPrimary = Color(theme.primaryColorInt.getContrastColor()),
-                surface = theme.backgroundColor,
-                onSurface = theme.textColor
-            )
-
-            theme is Theme.White -> lightColorScheme(
-                primary = Color(theme.accentColor),
-                onPrimary = Color(theme.accentColor.getContrastColor()),
-                surface = theme.backgroundColor,
-                tertiary = theme.primaryColor,
-                onSurface = theme.textColor
-            )
-
-            theme is Theme.BlackAndWhite -> darkColorScheme(
-                primary = Color(theme.accentColor),
-                onPrimary = Color(theme.accentColor.getContrastColor()),
-                surface = theme.backgroundColor,
-                tertiary = theme.primaryColor,
-                onSurface = theme.textColor
-            )
-
-            else -> darkColorScheme
-        }
-    } else {
-        previewColorScheme()
-    }
-
-    SideEffect {
-        updateRecentsAppIcon(baseConfig, context)
-    }
-
-    val dimensions = CommonDimensions
-    
-    val customTypography = if (!view.isInEditMode) {
-        getCustomTypography(context)
-    } else {
-        Typography()
-    }
+    val typography = if (view.isInEditMode) Typography() else getCustomTypography(context)
 
     MaterialTheme(
-        colorScheme = colorScheme,
-        typography = customTypography,
-        shapes = Shapes,
-        content = {
-            CompositionLocalProvider(
-                LocalRippleConfiguration provides dynamicRippleConfiguration(),
-                LocalTheme provides theme,
-                LocalDimensions provides dimensions
-            ) {
-                content()
-            }
-        },
-    )
+        colorScheme = appColorScheme(),
+        typography = typography,
+        shapes = appShapes(),
+    ) {
+        CompositionLocalProvider(
+            LocalRippleConfiguration provides RippleConfiguration(color = SimpleTheme.colorScheme.onSurface),
+            LocalDimensions provides CommonDimensions,
+            content = content,
+        )
+    }
 }
+
+/** The launcher's palette, or the device's colours without it (see EscaleLook). */
+@Composable
+private fun appColorScheme() = (if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()).copy(
+    primary = colorResource(R.color.escale_primary),
+    onPrimary = colorResource(R.color.escale_on_primary),
+    primaryContainer = colorResource(R.color.escale_primary_container),
+    onPrimaryContainer = colorResource(R.color.escale_on_primary_container),
+    secondary = colorResource(R.color.escale_secondary),
+    onSecondary = colorResource(R.color.escale_on_secondary),
+    secondaryContainer = colorResource(R.color.escale_secondary_container),
+    onSecondaryContainer = colorResource(R.color.escale_on_secondary_container),
+    tertiary = colorResource(R.color.escale_tertiary),
+    onTertiary = colorResource(R.color.escale_on_tertiary),
+    tertiaryContainer = colorResource(R.color.escale_tertiary_container),
+    onTertiaryContainer = colorResource(R.color.escale_on_tertiary_container),
+    error = colorResource(R.color.escale_error),
+    onError = colorResource(R.color.escale_on_error),
+    errorContainer = colorResource(R.color.escale_error_container),
+    onErrorContainer = colorResource(R.color.escale_on_error_container),
+    surface = colorResource(R.color.escale_surface),
+    onSurface = colorResource(R.color.escale_on_surface),
+    onSurfaceVariant = colorResource(R.color.escale_on_surface_variant),
+    outline = colorResource(R.color.escale_outline),
+    outlineVariant = colorResource(R.color.escale_outline_variant),
+    inverseSurface = colorResource(R.color.escale_inverse_surface),
+    inverseOnSurface = colorResource(R.color.escale_inverse_on_surface),
+    inversePrimary = colorResource(R.color.escale_inverse_primary),
+    surfaceDim = colorResource(R.color.escale_surface_dim),
+    surfaceBright = colorResource(R.color.escale_surface_bright),
+    surfaceContainerLowest = colorResource(R.color.escale_surface_container_lowest),
+    surfaceContainerLow = colorResource(R.color.escale_surface_container_low),
+    surfaceContainer = colorResource(R.color.escale_surface_container),
+    surfaceContainerHigh = colorResource(R.color.escale_surface_container_high),
+    surfaceContainerHighest = colorResource(R.color.escale_surface_container_highest),
+    surfaceVariant = colorResource(R.color.escale_surface_variant),
+    background = colorResource(R.color.escale_background),
+    onBackground = colorResource(R.color.escale_on_background),
+)
 
 @Composable
 private fun getCustomTypography(context: Context): Typography {
@@ -146,14 +112,3 @@ private fun getCustomTypography(context: Context): Typography {
         labelSmall = defaultTypography.labelSmall.copy(fontFamily = fontFamily),
     )
 }
-
-val LocalTheme: ProvidableCompositionLocal<Theme> =
-    staticCompositionLocalOf { Theme.Custom(1, 1, 1, 1) }
-
-@Composable
-private fun previewColorScheme() = if (isSystemInDarkTheme()) {
-    darkColorScheme
-} else {
-    lightColorScheme
-}
-

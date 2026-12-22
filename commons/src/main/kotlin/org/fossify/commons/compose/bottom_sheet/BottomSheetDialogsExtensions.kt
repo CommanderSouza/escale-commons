@@ -1,7 +1,6 @@
 package org.fossify.commons.compose.bottom_sheet
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material3.Surface
@@ -12,23 +11,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import org.fossify.commons.compose.alert_dialog.dialogContainerColor
 import org.fossify.commons.compose.alert_dialog.dialogElevation
-import org.fossify.commons.compose.theme.LocalTheme
-import org.fossify.commons.compose.theme.Shapes
-import org.fossify.commons.compose.theme.light_grey_stroke
-import org.fossify.commons.compose.theme.model.Theme
+import org.fossify.commons.compose.theme.SimpleTheme
 
-val bottomSheetDialogShape = Shapes.extraLarge.copy(
-    bottomEnd = CornerSize(0f),
-    bottomStart = CornerSize(0f)
-)
-
-@Composable
-@ReadOnlyComposable
-fun Modifier.bottomSheetDialogBorder(): Modifier =
-    when (LocalTheme.current) {
-        is Theme.BlackAndWhite -> this.border(2.dp, light_grey_stroke, bottomSheetDialogShape)
-        else -> this
-    }
+val bottomSheetDialogShape
+    @Composable @ReadOnlyComposable get() = SimpleTheme.shapes.extraLarge.copy(
+        bottomEnd = CornerSize(0f),
+        bottomStart = CornerSize(0f)
+    )
 
 @Composable
 fun BottomSheetSpacerEdgeToEdge() {
@@ -42,8 +31,7 @@ fun BottomSheetColumnDialogSurface(
 ) {
     Surface(
         modifier = modifier
-            .fillMaxSize()
-            .bottomSheetDialogBorder(),
+            .fillMaxSize(),
         shape = bottomSheetDialogShape,
         color = dialogContainerColor,
         tonalElevation = dialogElevation,
@@ -61,8 +49,7 @@ fun BottomSheetBoxDialogSurface(
 ) {
     Surface(
         modifier = modifier
-            .fillMaxSize()
-            .bottomSheetDialogBorder(),
+            .fillMaxSize(),
         shape = bottomSheetDialogShape,
         color = dialogContainerColor,
         tonalElevation = dialogElevation,
@@ -80,8 +67,7 @@ fun BottomSheetDialogSurface(
 ) {
     Surface(
         modifier = modifier
-            .fillMaxSize()
-            .bottomSheetDialogBorder(),
+            .fillMaxSize(),
         shape = bottomSheetDialogShape,
         color = dialogContainerColor,
         tonalElevation = dialogElevation,
@@ -89,5 +75,3 @@ fun BottomSheetDialogSurface(
         content(dialogContainerColor)
     }
 }
-
-

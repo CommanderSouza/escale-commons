@@ -1026,4 +1026,6 @@
     <string name="on_contact_click">Ao tocar no contato</string>
     <string name="call_contact">Ligar para o contato</string>
     <string name="view_contact">Exibir detalhes do contato</string>
+    <string name="source_code">Código-fonte</string>
+    <string name="based_on">Baseado no %s</string>
 </resources>

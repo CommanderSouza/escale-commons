@@ -78,8 +78,6 @@ import org.fossify.commons.helpers.MINUTE_SECONDS
 import org.fossify.commons.helpers.MONDAY_BIT
 import org.fossify.commons.helpers.MONTH_SECONDS
 import org.fossify.commons.helpers.MyContactsContentProvider
-import org.fossify.commons.helpers.MyContentProvider
-import org.fossify.commons.helpers.MyContentProvider.PERMISSION_WRITE_GLOBAL_SETTINGS
 import org.fossify.commons.helpers.PERMISSION_ACCESS_COARSE_LOCATION
 import org.fossify.commons.helpers.PERMISSION_ACCESS_FINE_LOCATION
 import org.fossify.commons.helpers.PERMISSION_CALL_PHONE
@@ -133,8 +131,6 @@ import java.util.Date
 import java.util.Locale
 import androidx.core.net.toUri
 import org.fossify.commons.helpers.FontHelper
-import org.fossify.commons.helpers.FossifyThankYou
-import org.fossify.commons.helpers.isPiePlus
 import kotlin.math.roundToInt
 
 fun Context.getSharedPrefs() = getSharedPreferences(PREFS_KEY, Context.MODE_PRIVATE)
@@ -542,8 +538,6 @@ fun Context.getSizeFromContentUri(uri: Uri): Long {
     return 0L
 }
 
-fun Context.getMyContentProviderCursorLoader() = CursorLoader(this, MyContentProvider.MY_CONTENT_URI, null, null, null, null)
-
 fun Context.getMyContactsCursor(favoritesOnly: Boolean, withPhoneNumbersOnly: Boolean) = try {
     val getFavoritesOnly = if (favoritesOnly) "1" else "0"
     val getWithPhoneNumbersOnly = if (withPhoneNumbersOnly) "1" else "0"
@@ -574,39 +568,6 @@ fun Context.getUriMimeType(path: String, newUri: Uri): String {
         mimeType = getMimeTypeFromUri(newUri)
     }
     return mimeType
-}
-
-fun Context.isThankYouInstalled() = isPackageInstalled(FossifyThankYou.PACKAGE_NAME)
-
-fun Context.isThankYouFontsSupported(): Boolean {
-    return try {
-        val thankYouAppInfo = packageManager.getPackageInfo(FossifyThankYou.PACKAGE_NAME, 0)
-        if (isPiePlus()) {
-            thankYouAppInfo.longVersionCode >= FossifyThankYou.MIN_VERSION_CODE_FOR_FONTS
-        } else {
-            @Suppress("DEPRECATION")
-            thankYouAppInfo.versionCode >= FossifyThankYou.MIN_VERSION_CODE_FOR_FONTS
-        }
-    } catch (_: Exception) {
-        false
-    }
-}
-
-fun Context.canAccessGlobalConfig(): Boolean {
-    return isThankYouInstalled() && ContextCompat.checkSelfPermission(this, PERMISSION_WRITE_GLOBAL_SETTINGS) == PERMISSION_GRANTED
-}
-
-fun Context.hasThankYouUnlock(): Boolean {
-    return when {
-        isThankYouInstalled() -> {
-            if (!baseConfig.hadThankYouInstalled) {
-                baseConfig.hadThankYouInstalled = true
-            }
-            true
-        }
-        baseConfig.hadThankYouInstalled -> true
-        else -> false
-    }
 }
 
 fun Context.isPackageInstalled(pkgName: String): Boolean {
@@ -1034,8 +995,6 @@ fun Context.getMediaStoreLastModified(path: String): Long {
     return 0
 }
 
-fun Context.getStringsPackageName() = getString(R.string.package_name)
-
 fun Context.getFontSizeText() = getString(
     when (baseConfig.fontSize) {
         FONT_SIZE_SMALL -> R.string.small
@@ -1077,9 +1036,9 @@ fun Context.getCornerRadius() = resources.getDimension(R.dimen.rounded_corner_ra
 
 // we need the Default Dialer functionality only in Simple Dialer and in Simple Contacts for now
 fun Context.isDefaultDialer(): Boolean {
-    return if (!packageName.startsWith("org.fossify.contacts") && !packageName.startsWith("org.fossify.phone")) {
+    return if (!packageName.startsWith("local.contacts.") && !packageName.startsWith("local.phone.")) {
         true
-    } else if ((packageName.startsWith("org.fossify.contacts") || packageName.startsWith("org.fossify.phone")) && isQPlus()) {
+    } else if ((packageName.startsWith("local.contacts.") || packageName.startsWith("local.phone.")) && isQPlus()) {
         val roleManager = getSystemService(RoleManager::class.java)
         roleManager!!.isRoleAvailable(RoleManager.ROLE_DIALER) && roleManager.isRoleHeld(RoleManager.ROLE_DIALER)
     } else {

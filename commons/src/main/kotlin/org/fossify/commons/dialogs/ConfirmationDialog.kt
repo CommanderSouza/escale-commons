@@ -79,8 +79,7 @@ fun ConfirmationAlertDialog(
 
     androidx.compose.material3.AlertDialog(
         containerColor = dialogContainerColor,
-        modifier = modifier
-            .dialogBorder(),
+        modifier = modifier,
         properties = DialogProperties(dismissOnClickOutside = cancelOnTouchOutside),
         onDismissRequest = {
             alertDialogState.hide()

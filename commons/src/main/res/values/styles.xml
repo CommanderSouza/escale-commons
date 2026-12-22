@@ -35,18 +35,47 @@
     </style>
 
     <style name="AppTheme.Base.System" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">@color/you_primary_color</item>
-        <item name="colorPrimaryDark">@color/you_primary_dark_color</item>
-        <item name="colorAccent">@color/you_primary_color</item>
-        <item name="colorPrimaryContainer">@color/you_primary_color</item>
-        <item name="colorOnPrimaryContainer">@color/you_neutral_text_color</item>
-        <item name="colorSecondaryContainer">@color/you_primary_color</item>
-        <item name="colorOnSecondaryContainer">@color/you_neutral_text_color</item>
-        <item name="colorTertiaryContainer">@color/you_primary_color</item>
-        <item name="colorOnTertiaryContainer">@color/you_neutral_text_color</item>
-        <item name="colorSurfaceVariant">@color/you_surface_color</item>
-        <item name="colorSurface">@color/you_dialog_background_color</item>
-        <item name="colorOnSurfaceVariant">@color/you_neutral_text_color</item>
+        <item name="colorPrimary">@color/escale_primary</item>
+        <item name="colorOnPrimary">@color/escale_on_primary</item>
+        <item name="colorPrimaryContainer">@color/escale_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/escale_on_primary_container</item>
+        <item name="colorSecondary">@color/escale_secondary</item>
+        <item name="colorOnSecondary">@color/escale_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/escale_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/escale_on_secondary_container</item>
+        <item name="colorTertiary">@color/escale_tertiary</item>
+        <item name="colorOnTertiary">@color/escale_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/escale_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/escale_on_tertiary_container</item>
+        <item name="colorError">@color/escale_error</item>
+        <item name="colorOnError">@color/escale_on_error</item>
+        <item name="colorErrorContainer">@color/escale_error_container</item>
+        <item name="colorOnErrorContainer">@color/escale_on_error_container</item>
+        <item name="colorSurface">@color/escale_surface</item>
+        <item name="colorOnSurface">@color/escale_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/escale_on_surface_variant</item>
+        <item name="colorOutline">@color/escale_outline</item>
+        <item name="colorOutlineVariant">@color/escale_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/escale_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/escale_inverse_on_surface</item>
+        <item name="colorPrimaryInverse">@color/escale_inverse_primary</item>
+        <item name="colorSurfaceDim">@color/escale_surface_dim</item>
+        <item name="colorSurfaceBright">@color/escale_surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/escale_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/escale_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/escale_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/escale_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/escale_surface_container_highest</item>
+        <item name="colorSurfaceVariant">@color/escale_surface_variant</item>
+        <item name="android:colorBackground">@color/escale_background</item>
+        <item name="colorOnBackground">@color/escale_on_background</item>
+        <item name="colorPrimaryDark">@color/escale_surface</item>
+        <item name="colorAccent">@color/escale_primary</item>
+        <item name="shapeCornerSizeExtraSmall">@dimen/escale_corner_extra_small</item>
+        <item name="shapeCornerSizeSmall">@dimen/escale_corner_small</item>
+        <item name="shapeCornerSizeMedium">@dimen/escale_corner_medium</item>
+        <item name="shapeCornerSizeLarge">@dimen/escale_corner_large</item>
+        <item name="shapeCornerSizeExtraLarge">@dimen/escale_corner_extra_large</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="actionOverflowMenuStyle">@style/TopPopupMenuYou</item>
         <item name="actionBarPopupTheme">@style/TopPopupMenuTextYou</item>
@@ -63,18 +92,47 @@
     </style>
 
     <style name="AppTheme.Base.System.Light" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/you_primary_color</item>
-        <item name="colorPrimaryDark">@color/you_primary_dark_color</item>
-        <item name="colorAccent">@color/you_primary_color</item>
-        <item name="colorPrimaryContainer">@color/you_primary_color</item>
-        <item name="colorOnPrimaryContainer">@color/you_neutral_text_color</item>
-        <item name="colorSecondaryContainer">@color/you_primary_color</item>
-        <item name="colorOnSecondaryContainer">@color/you_neutral_text_color</item>
-        <item name="colorTertiaryContainer">@color/you_primary_color</item>
-        <item name="colorOnTertiaryContainer">@color/you_neutral_text_color</item>
-        <item name="colorSurfaceVariant">@color/you_surface_color</item>
-        <item name="colorSurface">@color/you_dialog_background_color</item>
-        <item name="colorOnSurfaceVariant">@color/you_neutral_text_color</item>
+        <item name="colorPrimary">@color/escale_primary</item>
+        <item name="colorOnPrimary">@color/escale_on_primary</item>
+        <item name="colorPrimaryContainer">@color/escale_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/escale_on_primary_container</item>
+        <item name="colorSecondary">@color/escale_secondary</item>
+        <item name="colorOnSecondary">@color/escale_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/escale_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/escale_on_secondary_container</item>
+        <item name="colorTertiary">@color/escale_tertiary</item>
+        <item name="colorOnTertiary">@color/escale_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/escale_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/escale_on_tertiary_container</item>
+        <item name="colorError">@color/escale_error</item>
+        <item name="colorOnError">@color/escale_on_error</item>
+        <item name="colorErrorContainer">@color/escale_error_container</item>
+        <item name="colorOnErrorContainer">@color/escale_on_error_container</item>
+        <item name="colorSurface">@color/escale_surface</item>
+        <item name="colorOnSurface">@color/escale_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/escale_on_surface_variant</item>
+        <item name="colorOutline">@color/escale_outline</item>
+        <item name="colorOutlineVariant">@color/escale_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/escale_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/escale_inverse_on_surface</item>
+        <item name="colorPrimaryInverse">@color/escale_inverse_primary</item>
+        <item name="colorSurfaceDim">@color/escale_surface_dim</item>
+        <item name="colorSurfaceBright">@color/escale_surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/escale_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/escale_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/escale_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/escale_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/escale_surface_container_highest</item>
+        <item name="colorSurfaceVariant">@color/escale_surface_variant</item>
+        <item name="android:colorBackground">@color/escale_background</item>
+        <item name="colorOnBackground">@color/escale_on_background</item>
+        <item name="colorPrimaryDark">@color/escale_surface</item>
+        <item name="colorAccent">@color/escale_primary</item>
+        <item name="shapeCornerSizeExtraSmall">@dimen/escale_corner_extra_small</item>
+        <item name="shapeCornerSizeSmall">@dimen/escale_corner_small</item>
+        <item name="shapeCornerSizeMedium">@dimen/escale_corner_medium</item>
+        <item name="shapeCornerSizeLarge">@dimen/escale_corner_large</item>
+        <item name="shapeCornerSizeExtraLarge">@dimen/escale_corner_extra_large</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="actionOverflowMenuStyle">@style/TopPopupMenuYou</item>
         <item name="actionBarPopupTheme">@style/TopPopupMenuTextYou</item>
@@ -102,8 +160,9 @@
     <style name="ThemeOverlay.App.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="colorPrimary">@color/you_dialog_background_color</item>
         <item name="colorSecondary">@color/you_dialog_background_color</item>
-        <item name="colorSurface">@color/you_dialog_background_color</item>
-        <item name="colorOnSurface">@color/you_primary_color</item>
+        <item name="colorSurface">@color/escale_surface_container_high</item>
+        <item name="colorSurfaceContainerHigh">@color/escale_surface_container_high</item>
+        <item name="colorOnSurface">@color/escale_on_surface</item>
         <item name="alertDialogStyle">@style/MaterialAlertDialog.App</item>
         <item name="materialAlertDialogTitleTextStyle">@style/MaterialAlertDialog.App.Title.Text</item>
         <item name="buttonBarPositiveButtonStyle">@style/Widget.App.Button</item>
@@ -117,7 +176,7 @@
     </style>
 
     <style name="MaterialAlertDialog.App.Title.Text" parent="MaterialAlertDialog.Material3.Title.Text">
-        <item name="android:textColor">@color/you_primary_color</item>
+        <item name="android:textColor">@color/escale_on_surface</item>
     </style>
 
     <style name="Widget.App.Button" parent="Widget.Material3.Button.TextButton.Dialog">
@@ -130,7 +189,7 @@
     </style>
 
     <style name="ActionMenuOverflowIcon" parent="@style/Widget.AppCompat.ActionButton.Overflow">
-        <item name="android:tint">@color/md_grey_white</item>
+        <item name="android:tint">@color/escale_on_surface_variant</item>
     </style>
 
     <!-- contextual action mode -->

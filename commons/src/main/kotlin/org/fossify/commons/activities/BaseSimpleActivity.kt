@@ -1,14 +1,12 @@
 package org.fossify.commons.activities
 
 import android.annotation.SuppressLint
-import android.app.ActivityManager
 import android.app.RecoverableSecurityException
 import android.app.role.RoleManager
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
-import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.PorterDuff
 import android.net.Uri
@@ -46,6 +44,7 @@ import org.fossify.commons.dialogs.FileConflictDialog
 import org.fossify.commons.dialogs.PermissionRequiredDialog
 import org.fossify.commons.dialogs.WritePermissionDialog
 import org.fossify.commons.dialogs.WritePermissionDialog.WritePermissionDialogMode
+import org.fossify.commons.escale.EscaleLook
 import org.fossify.commons.extensions.adjustAlpha
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.applyFontToTextView
@@ -57,10 +56,9 @@ import org.fossify.commons.extensions.createAndroidDataOrObbUri
 import org.fossify.commons.extensions.createFirstParentTreeUri
 import org.fossify.commons.extensions.deleteFromMediaStore
 import org.fossify.commons.extensions.formatSize
-import org.fossify.commons.extensions.getAppIconColors
 import org.fossify.commons.extensions.getAvailableStorageB
 import org.fossify.commons.extensions.getColoredDrawableWithColor
-import org.fossify.commons.extensions.getContrastColor
+import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.getCurrentFormattedDateTime
 import org.fossify.commons.extensions.getDoesFilePathExist
 import org.fossify.commons.extensions.getFileUrisFromFileDirItems
@@ -68,7 +66,6 @@ import org.fossify.commons.extensions.getFirstParentLevel
 import org.fossify.commons.extensions.getFirstParentPath
 import org.fossify.commons.extensions.getPermissionString
 import org.fossify.commons.extensions.getProperBackgroundColor
-import org.fossify.commons.extensions.getProperStatusBarColor
 import org.fossify.commons.extensions.getThemeId
 import org.fossify.commons.extensions.hasAllPermissions
 import org.fossify.commons.extensions.hasPermission
@@ -87,9 +84,7 @@ import org.fossify.commons.extensions.isShowingSAFDialog
 import org.fossify.commons.extensions.isShowingSAFDialogSdk30
 import org.fossify.commons.extensions.openDeviceSettings
 import org.fossify.commons.extensions.openNotificationSettings
-import org.fossify.commons.extensions.random
 import org.fossify.commons.extensions.showErrorToast
-import org.fossify.commons.extensions.showModdedAppWarning
 import org.fossify.commons.extensions.storeAndroidTreeUri
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.updateOTGPathFromPartition
@@ -146,6 +141,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
 
     private lateinit var backCallback: OnBackPressedCallback
     private var useBinaryStorageUnits = false
+    private var drawnWith: EscaleLook.Look? = null
 
     companion object {
         private const val GENERIC_PERM_HANDLER = 100
@@ -185,8 +181,10 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        EscaleLook.apply(this)
+        drawnWith = EscaleLook.look
         if (useDynamicTheme) {
-            setTheme(getThemeId(showTransparentTop = true))
+            setTheme(getThemeId())
         }
 
         installFontInflaterFactory()
@@ -195,11 +193,6 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         WindowCompat.enableEdgeToEdge(window)
         registerBackPressedCallback()
 
-        if (!packageName.startsWith("org.fossify.", true)) {
-            if ((0..50).random() == 10 || baseConfig.appRunCount % 100 == 0) {
-                showModdedAppWarning()
-            }
-        }
     }
 
     private fun installFontInflaterFactory() {
@@ -228,11 +221,11 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
             return
         }
         if (useDynamicTheme) {
-            setTheme(getThemeId(showTransparentTop = true))
+            setTheme(getThemeId())
             updateBackgroundColor(getProperBackgroundColor())
         }
 
-        updateRecentsAppIcon()
+        EscaleLook.refresh(this, drawnWith)
         maybeLaunchAppUnlockActivity(requestCode = REQUEST_APP_UNLOCK)
     }
 
@@ -277,7 +270,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         }
     }
 
-    fun updateBackgroundColor(color: Int = baseConfig.backgroundColor) {
+    fun updateBackgroundColor(color: Int = getProperBackgroundColor()) {
         window.decorView.setBackgroundColor(color)
     }
 
@@ -287,7 +280,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         topBarColor: Int = getRequiredTopBarColor(),
         searchMenuItem: MenuItem? = null,
     ) {
-        val contrastColor = topBarColor.getContrastColor()
+        val contrastColor = getProperTextColor()
         if (navigationIcon != NavigationIcon.None) {
             val drawableId = if (navigationIcon == NavigationIcon.Cross) {
                 R.drawable.ic_cross_vector
@@ -335,37 +328,15 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         }
     }
 
-    fun updateRecentsAppIcon() {
-        if (baseConfig.isUsingModifiedAppIcon) {
-            val appIconIDs = getAppIconIDs()
-            val currentAppIconColorIndex = getCurrentAppIconColorIndex()
-            if (appIconIDs.size - 1 < currentAppIconColorIndex) {
-                return
-            }
-
-            val recentsIcon =
-                BitmapFactory.decodeResource(resources, appIconIDs[currentAppIconColorIndex])
-            val title = getAppLauncherName()
-            val color = baseConfig.primaryColor
-
-            val description = ActivityManager.TaskDescription(title, recentsIcon, color)
-            setTaskDescription(description)
-        }
-    }
-
     fun updateMenuItemColors(
         menu: Menu?,
-        baseColor: Int = getProperStatusBarColor(),
         forceWhiteIcons: Boolean = false
     ) {
         if (menu == null) {
             return
         }
 
-        var color = baseColor.getContrastColor()
-        if (forceWhiteIcons) {
-            color = Color.WHITE
-        }
+        val color = if (forceWhiteIcons) Color.WHITE else getProperTextColor()
 
         for (i in 0 until menu.size) {
             try {
@@ -373,16 +344,6 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
             } catch (ignored: Exception) {
             }
         }
-    }
-
-    private fun getCurrentAppIconColorIndex(): Int {
-        val appIconColor = baseConfig.appIconColor
-        getAppIconColors().forEachIndexed { index, color ->
-            if (color == appIconColor) {
-                return index
-            }
-        }
-        return 0
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?) {
@@ -648,21 +609,6 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         }
     }
 
-    fun startCustomizationActivity() {
-        if (!packageName.contains("yfissof".reversed(), true)) {
-            if (baseConfig.appRunCount > 100) {
-                showModdedAppWarning()
-                return
-            }
-        }
-
-        Intent(applicationContext, CustomizationActivity::class.java).apply {
-            putExtra(APP_ICON_IDS, getAppIconIDs())
-            putExtra(APP_LAUNCHER_NAME, getAppLauncherName())
-            startActivity(this)
-        }
-    }
-
     fun launchCustomizeNotificationsIntent() {
         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
             putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
@@ -685,10 +631,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
     // synchronous return value determines only if we are showing the SAF dialog, callback result tells if the SD or OTG permission has been granted
     fun handleSAFDialog(path: String, callback: (success: Boolean) -> Unit): Boolean {
         hideKeyboard()
-        return if (!packageName.startsWith("org.fossify")) {
-            callback(true)
-            false
-        } else if (isShowingSAFDialog(path) || isShowingOTGDialog(path)) {
+        return if (isShowingSAFDialog(path) || isShowingOTGDialog(path)) {
             funAfterSAFPermission = callback
             true
         } else {
@@ -703,10 +646,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         callback: (success: Boolean) -> Unit
     ): Boolean {
         hideKeyboard()
-        return if (!packageName.startsWith("org.fossify")) {
-            callback(true)
-            false
-        } else if (isShowingSAFDialogSdk30(path, showRationale)) {
+        return if (isShowingSAFDialogSdk30(path, showRationale)) {
             funAfterSdk30Action = callback
             true
         } else {
@@ -733,10 +673,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         callback: (success: Boolean) -> Unit
     ): Boolean {
         hideKeyboard()
-        return if (!packageName.startsWith("org.fossify")) {
-            callback(true)
-            false
-        } else if (isShowingSAFCreateDocumentDialogSdk30(path)) {
+        return if (isShowingSAFCreateDocumentDialogSdk30(path)) {
             funAfterSdk30Action = callback
             true
         } else {
@@ -751,10 +688,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         callback: (success: Boolean) -> Unit
     ): Boolean {
         hideKeyboard()
-        return if (!packageName.startsWith("org.fossify")) {
-            callback(true)
-            false
-        } else if (isShowingAndroidSAFDialog(path, openInSystemAppAllowed)) {
+        return if (isShowingAndroidSAFDialog(path, openInSystemAppAllowed)) {
             funAfterSAFPermission = callback
             true
         } else {
@@ -1323,7 +1257,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
 
     private fun getExportSettingsFilename(): String {
         val appName = baseConfig.appId.removeSuffix(".debug")
-            .removePrefix("org.fossify.")
+            .substringAfter("local.").substringBefore(".android")
         return "$appName-settings_${getCurrentFormattedDateTime()}"
     }
 

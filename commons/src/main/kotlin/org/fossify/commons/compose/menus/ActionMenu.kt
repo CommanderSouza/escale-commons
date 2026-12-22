@@ -26,13 +26,11 @@ import androidx.compose.ui.unit.sp
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import org.fossify.commons.R
-import org.fossify.commons.compose.alert_dialog.dialogBorder
 import org.fossify.commons.compose.alert_dialog.dialogContainerColor
 import org.fossify.commons.compose.components.SimpleDropDownMenuItem
 import org.fossify.commons.compose.extensions.MyDevices
 import org.fossify.commons.compose.extensions.rememberMutableInteractionSource
 import org.fossify.commons.compose.theme.AppThemeSurface
-import org.fossify.commons.compose.theme.Shapes
 import org.fossify.commons.compose.theme.SimpleTheme
 
 /**
@@ -94,7 +92,7 @@ fun ActionMenu(
                 TooltipBox(
                     positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(spacingBetweenTooltipAndAnchor = 18.dp),
                     tooltip = {
-                        PlainTooltip(shape = Shapes.extraLarge) {
+                        PlainTooltip(shape = SimpleTheme.shapes.extraLarge) {
                             Text(
                                 text = name,
                                 fontSize = 14.sp,
@@ -123,7 +121,7 @@ fun ActionMenu(
     if (overflowActions.isNotEmpty()) {
         TooltipBox(
             tooltip = {
-                PlainTooltip(shape = Shapes.extraLarge) {
+                PlainTooltip(shape = SimpleTheme.shapes.extraLarge) {
                     Text(
                         text = stringResource(id = R.string.more_options),
                         fontSize = 14.sp,
@@ -143,8 +141,7 @@ fun ActionMenu(
         }
         DropdownMenu(
             modifier = Modifier
-                .background(dialogContainerColor)
-                .dialogBorder(),
+                .background(dialogContainerColor),
             expanded = isMenuVisible,
             onDismissRequest = { onMenuToggle(false) },
         ) {

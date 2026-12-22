@@ -45,8 +45,7 @@ fun OpenDeviceSettingsAlertDialog(
 
     AlertDialog(
         containerColor = dialogContainerColor,
-        modifier = modifier
-            .dialogBorder(),
+        modifier = modifier,
         onDismissRequest = alertDialogState::hide,
         shape = dialogShape,
         tonalElevation = dialogElevation,

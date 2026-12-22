@@ -6,10 +6,8 @@ import android.util.AttributeSet
 import androidx.appcompat.content.res.AppCompatResources
 import com.google.android.material.materialswitch.MaterialSwitch
 import org.fossify.commons.R
-import org.fossify.commons.extensions.adjustAlpha
 import org.fossify.commons.extensions.applyFontToTextView
 import org.fossify.commons.extensions.baseConfig
-import org.fossify.commons.extensions.getContrastColor
 
 open class MyMaterialSwitch : MaterialSwitch {
     constructor(context: Context) : super(context)
@@ -38,9 +36,9 @@ open class MyMaterialSwitch : MaterialSwitch {
     }
 
     fun setColors(textColor: Int, accentColor: Int, backgroundColor: Int) {
-        val onPrimary = accentColor.getContrastColor()
-        val outlineColor = textColor.adjustAlpha(0.4f)
-        val trackColor = textColor.adjustAlpha(0.2f)
+        val onPrimary = context.getColor(R.color.escale_on_primary)
+        val outlineColor = context.getColor(R.color.escale_outline)
+        val trackColor = context.getColor(R.color.escale_surface_container_highest)
 
         setTextColor(textColor)
         trackTintList = ColorStateList(

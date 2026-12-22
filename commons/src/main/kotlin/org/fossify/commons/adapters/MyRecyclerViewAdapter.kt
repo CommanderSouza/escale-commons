@@ -22,7 +22,7 @@ abstract class MyRecyclerViewAdapter(val activity: BaseSimpleActivity, val recyc
     protected var textColor = activity.getProperTextColor()
     protected var backgroundColor = activity.getProperBackgroundColor()
     protected var properPrimaryColor = activity.getProperPrimaryColor()
-    protected var contrastColor = properPrimaryColor.getContrastColor()
+    protected var contrastColor = activity.getColor(R.color.escale_on_primary)
     protected var actModeCallback: MyActionModeCallback
     protected var selectedKeys = LinkedHashSet<Int>()
     protected var positionOffset = 0
@@ -78,21 +78,14 @@ abstract class MyRecyclerViewAdapter(val activity: BaseSimpleActivity, val recyc
                 }
 
                 activity.menuInflater.inflate(getActionMenuId(), menu)
-                val bgColor = if (activity.isDynamicTheme()) {
-                    resources.getColor(R.color.you_contextual_status_bar_color, activity.theme)
-                } else {
-                    resources.getColor(R.color.dark_grey, activity.theme)
-                }
-
-                actBarTextView!!.setTextColor(bgColor.getContrastColor())
-                activity.updateMenuItemColors(menu, baseColor = bgColor)
+                val barTextColor = activity.getProperTextColor()
+                actBarTextView!!.setTextColor(barTextColor)
+                activity.updateMenuItemColors(menu)
                 onActionModeCreated()
 
-                if (activity.isDynamicTheme()) {
-                    actBarTextView?.onGlobalLayout {
-                        val backArrow = activity.findViewById<ImageView>(androidx.appcompat.R.id.action_mode_close_button)
-                        backArrow?.applyColorFilter(bgColor.getContrastColor())
-                    }
+                actBarTextView?.onGlobalLayout {
+                    val backArrow = activity.findViewById<ImageView>(androidx.appcompat.R.id.action_mode_close_button)
+                    backArrow?.applyColorFilter(barTextColor)
                 }
                 return true
             }
@@ -288,7 +281,7 @@ abstract class MyRecyclerViewAdapter(val activity: BaseSimpleActivity, val recyc
 
     fun updatePrimaryColor() {
         properPrimaryColor = activity.getProperPrimaryColor()
-        contrastColor = properPrimaryColor.getContrastColor()
+        contrastColor = activity.getColor(R.color.escale_on_primary)
     }
 
     fun updateBackgroundColor(backgroundColor: Int) {

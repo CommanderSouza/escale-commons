@@ -91,7 +91,7 @@ fun EnterPasswordAlertDialog(
         }
     }
     AlertDialog(
-        modifier = modifier.dialogBorder(),
+        modifier = modifier,
         shape = dialogShape,
         containerColor = dialogContainerColor,
         tonalElevation = dialogElevation,

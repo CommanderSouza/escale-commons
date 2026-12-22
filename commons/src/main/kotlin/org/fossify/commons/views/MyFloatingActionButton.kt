@@ -9,7 +9,6 @@ import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import org.fossify.commons.R
 import org.fossify.commons.extensions.applyColorFilter
-import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.extensions.updateMarginWithBase
 
 open class MyFloatingActionButton : FloatingActionButton {
@@ -44,7 +43,7 @@ open class MyFloatingActionButton : FloatingActionButton {
     }
 
     fun setColors(textColor: Int, accentColor: Int, backgroundColor: Int) {
-        backgroundTintList = ColorStateList.valueOf(accentColor)
-        applyColorFilter(accentColor.getContrastColor())
+        backgroundTintList = ColorStateList.valueOf(context.getColor(R.color.escale_primary_container))
+        applyColorFilter(context.getColor(R.color.escale_on_primary_container))
     }
 }

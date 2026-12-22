@@ -41,8 +41,7 @@ fun AddOrEditBlockedNumberAlertDialog(
 
     AlertDialog(
         containerColor = dialogContainerColor,
-        modifier = modifier
-            .dialogBorder(),
+        modifier = modifier,
         onDismissRequest = alertDialogState::hide,
         confirmButton = {
             TextButton(onClick = {

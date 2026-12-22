@@ -8,17 +8,12 @@ import com.google.android.material.appbar.MaterialToolbar
 import org.fossify.commons.R
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.databinding.MenuSearchBinding
-import org.fossify.commons.extensions.adjustAlpha
 import org.fossify.commons.extensions.applyColorFilter
-import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.extensions.getProperBackgroundColor
-import org.fossify.commons.extensions.getProperPrimaryColor
+import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.hideKeyboard
 import org.fossify.commons.extensions.onTextChangeListener
-import org.fossify.commons.extensions.removeBit
 import org.fossify.commons.extensions.showKeyboard
-import org.fossify.commons.helpers.LOWER_ALPHA
-import org.fossify.commons.helpers.MEDIUM_ALPHA
 
 open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(context, attrs) {
     var isSearchOpen = false
@@ -104,15 +99,13 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
 
     fun updateColors() {
         val backgroundColor = context.getProperBackgroundColor()
-        val contrastColor = backgroundColor.getContrastColor()
+        val iconColor = context.getColor(R.color.escale_on_surface_variant)
 
         setBackgroundColor(backgroundColor)
-        binding.topToolbarSearchIcon.applyColorFilter(contrastColor)
-        binding.toolbarContainer.background?.applyColorFilter(
-            color = context.getProperPrimaryColor().adjustAlpha(LOWER_ALPHA)
-        )
-        binding.topToolbarSearch.setTextColor(contrastColor)
-        binding.topToolbarSearch.setHintTextColor(contrastColor.adjustAlpha(MEDIUM_ALPHA))
+        binding.topToolbarSearchIcon.applyColorFilter(iconColor)
+        binding.toolbarContainer.background?.applyColorFilter(context.getColor(R.color.escale_surface_container_high))
+        binding.topToolbarSearch.setTextColor(context.getProperTextColor())
+        binding.topToolbarSearch.setHintTextColor(iconColor)
         (context as? BaseSimpleActivity)?.updateTopBarColors(this, backgroundColor)
     }
 }

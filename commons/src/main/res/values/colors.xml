@@ -1,15 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="color_primary">@color/md_green_900</color>
-    <color name="color_primary_dark">@color/md_green_200_dark</color>
-    <color name="color_accent">@color/color_primary</color>
+    <color name="color_primary">@color/escale_primary</color>
+    <color name="color_primary_dark">@color/escale_primary</color>
+    <color name="color_accent">@color/escale_primary</color>
 
     <color name="pressed_item_foreground">#08000000</color>
     <color name="activated_item_foreground">#44888888</color>
-    <color name="divider_grey">#55808080</color>
+    <color name="divider_grey">@color/escale_outline_variant</color>
     <color name="gradient_grey_start">#CC000000</color>
     <color name="dark_grey">#FF333333</color>
-    <color name="bottom_tabs_light_background">#FFF1F1F1</color>
     <color name="disabled_text_color_highlight">#00FFFFFF</color>
 
     <color name="hint_white">#99FFFFFF</color>
@@ -21,19 +20,11 @@
     <color name="theme_light_background_color">@color/md_grey_white</color>
     <color name="theme_dark_text_color">@color/md_grey_200</color>
     <color name="theme_dark_background_color">#161616</color>
-    <color name="theme_solarized_background_color">@color/md_indigo_900_dark</color>
-    <color name="theme_solarized_text_color">@color/md_amber_700</color>
-    <color name="theme_solarized_primary_color">@color/md_indigo_900</color>
-    <color name="theme_dark_red_primary_color">@color/md_red_700</color>
 
     <!-- Default values -->
-    <color name="default_text_color">@color/theme_dark_text_color</color>
-    <color name="default_background_color">@color/theme_dark_background_color</color>
-    <color name="default_primary_color">@color/color_primary</color>
-    <color name="default_app_icon_color">@color/color_primary</color>
-    <color name="default_accent_color">@color/color_primary</color>
+    <color name="default_text_color">@color/escale_on_surface</color>
+    <color name="default_background_color">@color/escale_surface_container</color>
     <color name="default_widget_bg_color">#AA000000</color>
-    <color name="default_widget_text_color">@color/color_primary</color>
 
     <!-- SwitchCompat -->
     <color name="thumb_deactivated">#FFECECEC</color>

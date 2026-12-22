@@ -12,11 +12,9 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalLayoutDirection
 import org.fossify.commons.compose.extensions.onEventValue
 import org.fossify.commons.compose.system_ui_controller.rememberSystemUiController
-import org.fossify.commons.compose.theme.LocalTheme
 import org.fossify.commons.compose.theme.SimpleTheme
 import org.fossify.commons.compose.theme.isNotLitWell
 import org.fossify.commons.compose.theme.isSurfaceLitWell
-import org.fossify.commons.compose.theme.model.Theme
 import org.fossify.commons.extensions.getColoredMaterialStatusBarColor
 import org.fossify.commons.extensions.getContrastColor
 
@@ -71,7 +69,7 @@ internal fun transitionFractionAndScrolledColor(
 
     systemUiController.setStatusBarColor(
         color = Color.Transparent,
-        darkIcons = scrolledColor.isNotLitWell() && darkIcons || (LocalTheme.current is Theme.SystemDefaultMaterialYou && !isSystemInDarkTheme())
+        darkIcons = scrolledColor.isNotLitWell() && darkIcons || !isSystemInDarkTheme()
     )
     return Pair(colorTransitionFraction, scrolledColor)
 }

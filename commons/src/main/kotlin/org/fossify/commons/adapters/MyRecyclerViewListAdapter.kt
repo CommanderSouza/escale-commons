@@ -4,7 +4,6 @@ import android.view.*
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.ActionBar
-import androidx.core.content.res.ResourcesCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.ListAdapter
@@ -31,7 +30,7 @@ abstract class MyRecyclerViewListAdapter<T>(
     protected var textColor = activity.getProperTextColor()
     protected var backgroundColor = activity.getProperBackgroundColor()
     protected var properPrimaryColor = activity.getProperPrimaryColor()
-    protected var contrastColor = properPrimaryColor.getContrastColor()
+    protected var contrastColor = activity.getColor(R.color.escale_on_primary)
     protected var actModeCallback: MyActionModeCallback
     protected var selectedKeys = LinkedHashSet<Int>()
     protected var positionOffset = 0
@@ -86,21 +85,14 @@ abstract class MyRecyclerViewListAdapter<T>(
                 }
 
                 activity.menuInflater.inflate(getActionMenuId(), menu)
-                val bgColor = if (activity.isDynamicTheme()) {
-                    ResourcesCompat.getColor(resources, R.color.you_contextual_status_bar_color, activity.theme)
-                } else {
-                    resources.getColor(R.color.dark_grey, activity.theme)
-                }
-
-                actBarTextView!!.setTextColor(bgColor.getContrastColor())
-                activity.updateMenuItemColors(menu, baseColor = bgColor)
+                val barTextColor = activity.getProperTextColor()
+                actBarTextView!!.setTextColor(barTextColor)
+                activity.updateMenuItemColors(menu)
                 onActionModeCreated()
 
-                if (activity.isDynamicTheme()) {
-                    actBarTextView?.onGlobalLayout {
-                        val backArrow = activity.findViewById<ImageView>(androidx.appcompat.R.id.action_mode_close_button)
-                        backArrow?.applyColorFilter(bgColor.getContrastColor())
-                    }
+                actBarTextView?.onGlobalLayout {
+                    val backArrow = activity.findViewById<ImageView>(androidx.appcompat.R.id.action_mode_close_button)
+                    backArrow?.applyColorFilter(barTextColor)
                 }
                 return true
             }
@@ -305,7 +297,7 @@ abstract class MyRecyclerViewListAdapter<T>(
 
     fun updatePrimaryColor() {
         properPrimaryColor = activity.getProperPrimaryColor()
-        contrastColor = properPrimaryColor.getContrastColor()
+        contrastColor = activity.getColor(R.color.escale_on_primary)
     }
 
     fun updateBackgroundColor(backgroundColor: Int) {

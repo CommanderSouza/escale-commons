@@ -41,9 +41,7 @@ import androidx.fragment.app.FragmentActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import org.fossify.commons.R
 import org.fossify.commons.activities.BaseSimpleActivity
-import org.fossify.commons.compose.extensions.DEVELOPER_PLAY_STORE_URL
 import org.fossify.commons.databinding.DialogTitleBinding
-import org.fossify.commons.dialogs.AppSideloadedDialog
 import org.fossify.commons.dialogs.ConfirmationAdvancedDialog
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.dialogs.CustomIntervalPickerDialog
@@ -56,8 +54,6 @@ import org.fossify.commons.helpers.CREATE_DOCUMENT_SDK_30
 import org.fossify.commons.helpers.EXTRA_SHOW_ADVANCED
 import org.fossify.commons.helpers.IS_FROM_GALLERY
 import org.fossify.commons.helpers.MINUTE_SECONDS
-import org.fossify.commons.helpers.MyContentProvider.COL_LAST_UPDATED_TS
-import org.fossify.commons.helpers.MyContentProvider.MY_CONTENT_URI
 import org.fossify.commons.helpers.OPEN_DOCUMENT_TREE_FOR_SDK_30
 import org.fossify.commons.helpers.OPEN_DOCUMENT_TREE_OTG
 import org.fossify.commons.helpers.OPEN_DOCUMENT_TREE_SD
@@ -67,8 +63,6 @@ import org.fossify.commons.helpers.PROTECTION_FINGERPRINT
 import org.fossify.commons.helpers.REAL_FILE_PATH
 import org.fossify.commons.helpers.REQUEST_EDIT_IMAGE
 import org.fossify.commons.helpers.REQUEST_SET_AS
-import org.fossify.commons.helpers.SIDELOADING_FALSE
-import org.fossify.commons.helpers.SIDELOADING_TRUE
 import org.fossify.commons.helpers.SILENT
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.helpers.isOnMainThread
@@ -92,38 +86,7 @@ fun Activity.appLaunched(appId: String) {
     baseConfig.internalStoragePath = getInternalStoragePath()
     updateSDCardPath()
     baseConfig.appId = appId
-    if (baseConfig.appRunCount == 0) {
-        baseConfig.wasOrangeIconChecked = true
-        checkAppIconColor()
-    } else if (!baseConfig.wasOrangeIconChecked) {
-        baseConfig.wasOrangeIconChecked = true
-        val primaryColor = resources.getColor(R.color.color_primary)
-        if (baseConfig.appIconColor != primaryColor) {
-            getAppIconColors().forEachIndexed { index, color ->
-                toggleAppIconColor(appId, index, color, false)
-            }
-
-            val defaultClassName = "${baseConfig.appId.removeSuffix(".debug")}.activities.SplashActivity"
-            packageManager.setComponentEnabledSetting(
-                ComponentName(baseConfig.appId, defaultClassName),
-                PackageManager.COMPONENT_ENABLED_STATE_DEFAULT,
-                PackageManager.DONT_KILL_APP
-            )
-
-            val orangeClassName = "${baseConfig.appId.removeSuffix(".debug")}.activities.SplashActivity.Green"
-            packageManager.setComponentEnabledSetting(
-                ComponentName(baseConfig.appId, orangeClassName),
-                PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
-                PackageManager.DONT_KILL_APP
-            )
-
-            baseConfig.appIconColor = primaryColor
-            baseConfig.lastIconColor = primaryColor
-        }
-    }
-
     baseConfig.appRunCount++
-    showAutomaticSupportPromptIfEligible()
 }
 
 fun Activity.isAppInstalledOnSDCard(): Boolean = try {
@@ -380,15 +343,6 @@ fun BaseSimpleActivity.showOTGPermissionDialog(path: String) {
     }
 }
 
-fun Activity.launchPurchaseThankYouIntent() {
-    hideKeyboard()
-    launchViewIntent(getString(R.string.thank_you_url))
-}
-
-fun Activity.launchMoreAppsFromUsIntent() {
-    launchViewIntent(DEVELOPER_PLAY_STORE_URL)
-}
-
 fun Activity.launchViewIntent(id: Int) = launchViewIntent(getString(id))
 
 fun Activity.launchViewIntent(url: String) {
@@ -404,15 +358,6 @@ fun Activity.launchViewIntent(url: String) {
                 showErrorToast(e)
             }
         }
-    }
-}
-
-fun Activity.launchAppRatingPage() {
-    hideKeyboard()
-    try {
-        launchViewIntent("market://details?id=${packageName.removeSuffix(".debug")}")
-    } catch (ignored: ActivityNotFoundException) {
-        launchViewIntent(getStoreUrl())
     }
 }
 
@@ -1492,17 +1437,6 @@ fun Activity.handleLockedFolderOpening(path: String, callback: (success: Boolean
     }
 }
 
-fun Activity.updateGlobalConfig(contentValues: ContentValues) {
-    ensureBackgroundThread {
-        try {
-            contentValues.put(COL_LAST_UPDATED_TS, System.currentTimeMillis() / 1000)
-            applicationContext.contentResolver.update(MY_CONTENT_URI, contentValues, null, null)
-        } catch (e: Exception) {
-            showErrorToast(e)
-        }
-    }
-}
-
 fun Activity.setupDialogStuff(
     view: View,
     dialog: AlertDialog.Builder,
@@ -1568,13 +1502,6 @@ fun Activity.setupDialogStuff(
             }
         }
 
-        // if we use the same primary and background color, use the text color for dialog confirmation buttons
-        val dialogButtonColor = if (primaryColor == baseConfig.backgroundColor) {
-            textColor
-        } else {
-            primaryColor
-        }
-
         dialog.create().apply {
             setView(view)
             requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -1584,37 +1511,27 @@ fun Activity.setupDialogStuff(
                 show()
             }
             getButton(AlertDialog.BUTTON_POSITIVE)?.apply {
-                setTextColor(dialogButtonColor)
+                setTextColor(primaryColor)
                 applyFontToTextView(this)
             }
             getButton(AlertDialog.BUTTON_NEGATIVE)?.apply {
-                setTextColor(dialogButtonColor)
+                setTextColor(primaryColor)
                 applyFontToTextView(this)
             }
             getButton(AlertDialog.BUTTON_NEUTRAL)?.apply {
-                setTextColor(dialogButtonColor)
+                setTextColor(primaryColor)
                 applyFontToTextView(this)
             }
 
             applyFontToViewRecursively(view)
 
-            val bgDrawable = when {
-                isBlackAndWhiteTheme() -> resources.getDrawable(R.drawable.black_dialog_background, theme)
-                isDynamicTheme() -> resources.getDrawable(R.drawable.dialog_you_background, theme)
-                else -> resources.getColoredDrawableWithColor(R.drawable.dialog_bg, baseConfig.backgroundColor)
-            }
-
-            window?.setBackgroundDrawable(bgDrawable)
+            window?.setBackgroundDrawable(resources.getDrawable(R.drawable.dialog_you_background, theme))
             callback?.invoke(this)
         }
     }
 }
 
-fun Activity.getAlertDialogBuilder() = if (isDynamicTheme()) {
-    MaterialAlertDialogBuilder(this)
-} else {
-    AlertDialog.Builder(this)
-}
+fun Activity.getAlertDialogBuilder(): AlertDialog.Builder = MaterialAlertDialogBuilder(this)
 
 fun Activity.showPickSecondsDialogHelper(
     curMinutes: Int, isSnoozePicker: Boolean = false, showSecondsAtCustomDialog: Boolean = false, showDuringDayOption: Boolean = false,
@@ -1724,50 +1641,6 @@ fun BaseSimpleActivity.getAlarmSounds(type: Int, callback: (ArrayList<AlarmSound
             showErrorToast(e)
             callback(ArrayList())
         }
-    }
-}
-
-fun BaseSimpleActivity.showModdedAppWarning() {
-    val label =
-        "You are using a fake version of the app. For your own safety " +
-                "download the original one from www.fossify.org. Thanks"
-    ConfirmationDialog(
-        activity = this,
-        message = label,
-        positive = R.string.ok,
-        negative = 0
-    ) {
-        launchViewIntent(DEVELOPER_PLAY_STORE_URL)
-    }
-}
-
-fun Activity.checkAppSideloading(): Boolean {
-    val isSideloaded = when (baseConfig.appSideloadingStatus) {
-        SIDELOADING_TRUE -> true
-        SIDELOADING_FALSE -> false
-        else -> isAppSideloaded()
-    }
-
-    baseConfig.appSideloadingStatus = if (isSideloaded) SIDELOADING_TRUE else SIDELOADING_FALSE
-    if (isSideloaded) {
-        showSideloadingDialog()
-    }
-
-    return isSideloaded
-}
-
-fun Activity.isAppSideloaded(): Boolean {
-    return try {
-        getDrawable(R.drawable.ic_camera_vector)
-        false
-    } catch (e: Exception) {
-        true
-    }
-}
-
-fun Activity.showSideloadingDialog() {
-    AppSideloadedDialog(this) {
-        finish()
     }
 }
 

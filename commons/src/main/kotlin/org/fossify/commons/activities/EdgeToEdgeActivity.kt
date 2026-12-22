@@ -19,7 +19,7 @@ import org.fossify.commons.R
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.getColoredDrawableWithColor
 import org.fossify.commons.extensions.getColoredMaterialStatusBarColor
-import org.fossify.commons.extensions.getContrastColor
+import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.onApplyWindowInsets
 import org.fossify.commons.extensions.setSystemBarsAppearance
@@ -148,11 +148,7 @@ abstract class EdgeToEdgeActivity : AppCompatActivity() {
     }
 
     fun updateTopBarColors(topAppBar: MyAppBarLayout, color: Int) {
-        val contrastColor = if (isSearchBarEnabled) {
-            getProperBackgroundColor().getContrastColor()
-        } else {
-            color.getContrastColor()
-        }
+        val contrastColor = getProperTextColor()
 
         window.setSystemBarsAppearance(color)
         if (!isSearchBarEnabled) {

@@ -3,7 +3,7 @@
     <item>
         <shape android:shape="rectangle">
             <solid android:color="@color/you_dialog_background_color" />
-            <corners android:radius="@dimen/normal_margin" />
+            <corners android:radius="@dimen/escale_corner_medium" />
             <padding
                 android:bottom="8dp"
                 android:top="8dp" />

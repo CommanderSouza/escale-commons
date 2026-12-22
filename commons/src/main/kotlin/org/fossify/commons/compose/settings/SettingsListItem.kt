@@ -155,7 +155,7 @@ private fun PreviewSettingsListItem(@PreviewParameter(BooleanPreviewParameterPro
         SettingsListItem(
             click = {},
             text = "Fossify",
-            icon = if (isImage) R.drawable.ic_telegram_vector else R.drawable.ic_dollar_vector,
+            icon = R.drawable.ic_info_vector,
             isImage = isImage
         )
     }

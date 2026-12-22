@@ -6,31 +6,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 
 @get:ReadOnlyComposable
-val disabledTextColor @Composable get() = if (isInDarkThemeOrSurfaceIsNotLitWell()) Color.DarkGray else Color.LightGray
+val disabledTextColor @Composable get() = SimpleTheme.colorScheme.onSurface.copy(alpha = 0.38f)
 
 @get:ReadOnlyComposable
-val textSubTitleColor
-    @Composable get() = if (isInDarkThemeOrSurfaceIsNotLitWell()) {
-        Color.White.copy(0.6f)
-    } else {
-        Color.Black.copy(
-            0.6f,
-        )
-    }
+val textSubTitleColor @Composable get() = SimpleTheme.colorScheme.onSurfaceVariant
 
 @get:ReadOnlyComposable
-val iconsColor
-    @Composable get() = if (isSurfaceNotLitWell()) {
-        Color.White
-    } else {
-        Color.Black
-    }
-
+val iconsColor @Composable get() = SimpleTheme.colorScheme.onSurfaceVariant
 
 @Composable
 @ReadOnlyComposable
 fun preferenceValueColor(isEnabled: Boolean) =
-    if (isEnabled) SimpleTheme.colorScheme.onSurface.copy(alpha = 0.6f) else disabledTextColor
+    if (isEnabled) SimpleTheme.colorScheme.onSurfaceVariant else disabledTextColor
 
 @Composable
 @ReadOnlyComposable

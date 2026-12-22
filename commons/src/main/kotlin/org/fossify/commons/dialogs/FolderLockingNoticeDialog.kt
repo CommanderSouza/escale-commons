@@ -46,7 +46,7 @@ fun FolderLockingNoticeAlertDialog(
     callback: () -> Unit
 ) {
     AlertDialog(
-        modifier = modifier.dialogBorder(),
+        modifier = modifier,
         shape = dialogShape,
         containerColor = dialogContainerColor,
         tonalElevation = dialogElevation,

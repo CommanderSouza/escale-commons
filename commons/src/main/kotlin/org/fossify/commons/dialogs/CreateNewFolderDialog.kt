@@ -118,7 +118,7 @@ fun CreateNewFolderAlertDialog(
     var title by remember { mutableStateOf("") }
 
     AlertDialog(
-        modifier = modifier.dialogBorder(),
+        modifier = modifier,
         shape = dialogShape,
         containerColor = dialogContainerColor,
         tonalElevation = dialogElevation,

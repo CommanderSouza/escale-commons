@@ -53,8 +53,6 @@ import org.fossify.commons.compose.settings.SettingsHorizontalDivider
 import org.fossify.commons.compose.settings.SettingsSwitchComponent
 import org.fossify.commons.compose.system_ui_controller.rememberSystemUiController
 import org.fossify.commons.compose.theme.*
-import org.fossify.commons.compose.theme.model.Theme
-import org.fossify.commons.extensions.darkenColor
 import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.models.BlockedNumber
 
@@ -367,11 +365,7 @@ private fun blockedNumberListItemColors(
     isSelected: Boolean,
 ) = ListItemDefaults.colors(
     containerColor = if (isSelected) {
-        if (LocalTheme.current is Theme.SystemDefaultMaterialYou) {
-            Color(SimpleTheme.colorScheme.primaryContainer.toArgb().darkenColor()).copy(alpha = 0.8f)
-        } else {
-            SimpleTheme.colorScheme.primary.copy(alpha = 0.3f)
-        }
+        SimpleTheme.colorScheme.secondaryContainer
     } else {
         SimpleTheme.colorScheme.surface
     },
@@ -493,12 +487,7 @@ private fun ActionModeToolbar(
 
 @Composable
 @ReadOnlyComposable
-private fun actionModeBgColor(): Color =
-    if (LocalTheme.current is Theme.SystemDefaultMaterialYou) {
-        SimpleTheme.colorScheme.primaryContainer
-    } else {
-        actionModeColor
-    }
+private fun actionModeBgColor(): Color = SimpleTheme.colorScheme.surfaceContainerHigh
 
 
 @Composable

@@ -8,12 +8,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import org.fossify.commons.compose.extensions.MyDevices
 import org.fossify.commons.compose.theme.AppThemeSurface
-import org.fossify.commons.compose.theme.divider_grey
+import org.fossify.commons.compose.theme.SimpleTheme
 
 @Composable
 fun SettingsHorizontalDivider(
     modifier: Modifier = Modifier,
-    color: Color = divider_grey,
+    color: Color = SimpleTheme.colorScheme.outlineVariant,
     thickness: Dp = DividerDefaults.Thickness,
 ) {
     HorizontalDivider(modifier = modifier, color = color, thickness = thickness)
