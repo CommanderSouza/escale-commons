@@ -19,6 +19,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/search_menu_background"
+            android:defaultFocusHighlightEnabled="false"
             android:focusableInTouchMode="true"
             tools:ignore="UselessParent">
 
