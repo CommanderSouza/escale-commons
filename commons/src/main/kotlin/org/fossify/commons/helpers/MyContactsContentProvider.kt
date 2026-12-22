@@ -29,9 +29,12 @@ class MyContactsContentProvider {
         const val COL_BIRTHDAYS = "birthdays"
         const val COL_ANNIVERSARIES = "anniversaries"
 
+        /** The apps Contacts gives its private contacts to. */
+        private val READERS = listOf("local.phone.", "local.messages.")
+
         fun getSimpleContacts(context: Context, cursor: Cursor?): ArrayList<SimpleContact> {
             val contacts = ArrayList<SimpleContact>()
-            if (!context.packageName.startsWith("local.phone.")) {
+            if (READERS.none { context.packageName.startsWith(it) }) {
                 return contacts
             }
 
@@ -66,7 +69,7 @@ class MyContactsContentProvider {
 
         fun getContacts(context: Context, cursor: Cursor?): ArrayList<Contact> {
             val contacts = ArrayList<Contact>()
-            if (!context.packageName.startsWith("local.phone.")) {
+            if (READERS.none { context.packageName.startsWith(it) }) {
                 return contacts
             }
 
