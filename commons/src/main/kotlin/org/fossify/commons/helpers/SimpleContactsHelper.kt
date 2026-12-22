@@ -25,9 +25,9 @@ import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.bumptech.glide.request.RequestOptions
 import org.fossify.commons.R
+import org.fossify.commons.escale.avatarColors
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.baseConfig
-import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.extensions.getIntValue
 import org.fossify.commons.extensions.getNameLetter
 import org.fossify.commons.extensions.getStringValue
@@ -299,6 +299,7 @@ class SimpleContactsHelper(val context: Context) {
     }
 
     fun getContactLetterIcon(name: String): Bitmap {
+        val colors = context.avatarColors(name)
         val letter = name.getNameLetter()
         val size = context.resources.getDimension(R.dimen.normal_icon_size).toInt()
         val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
@@ -307,13 +308,13 @@ class SimpleContactsHelper(val context: Context) {
         view.layout(0, 0, size, size)
 
         val circlePaint = Paint().apply {
-            color = letterBackgroundColors[Math.abs(name.hashCode()) % letterBackgroundColors.size].toInt()
+            color = colors.background
             isAntiAlias = true
         }
 
         val wantedTextSize = size / 2f
         val textPaint = Paint().apply {
-            color = circlePaint.color.getContrastColor()
+            color = colors.content
             isAntiAlias = true
             textAlign = Paint.Align.CENTER
             textSize = wantedTextSize
@@ -330,9 +331,10 @@ class SimpleContactsHelper(val context: Context) {
     }
 
     fun getColoredGroupIcon(title: String): Drawable {
-        val icon = context.resources.getDrawable(R.drawable.ic_group_circle_bg)
-        val bgColor = letterBackgroundColors[Math.abs(title.hashCode()) % letterBackgroundColors.size].toInt()
-        (icon as LayerDrawable).findDrawableByLayerId(R.id.attendee_circular_background).applyColorFilter(bgColor)
+        val colors = context.avatarColors(title)
+        val icon = context.getDrawable(R.drawable.ic_group_circle_bg)!!.mutate() as LayerDrawable
+        icon.findDrawableByLayerId(R.id.attendee_circular_background).applyColorFilter(colors.background)
+        icon.findDrawableByLayerId(R.id.attendee_circular_icon).applyColorFilter(colors.content)
         return icon
     }
 

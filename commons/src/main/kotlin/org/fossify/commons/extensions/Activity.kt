@@ -579,10 +579,9 @@ fun BaseSimpleActivity.launchCallIntent(recipient: String, handle: PhoneAccountH
                 putExtra(TelecomManager.EXTRA_PHONE_ACCOUNT_HANDLE, handle)
             }
 
-            if (isDefaultDialer()) {
-                val packageName = if (baseConfig.appId.contains(".debug", true)) "org.fossify.phone.debug" else "org.fossify.phone"
-                val className = "org.fossify.phone.activities.DialerActivity"
-                setClassName(packageName, className)
+            // Phone calls by itself, without asking the system to find it
+            if (packageName.startsWith("local.phone.") && isDefaultDialer()) {
+                setClassName(packageName, "org.fossify.phone.activities.DialerActivity")
             }
 
             launchActivityIntent(this)

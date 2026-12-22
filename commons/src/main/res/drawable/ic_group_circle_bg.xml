@@ -6,6 +6,7 @@
         </shape>
     </item>
     <item
+        android:id="@+id/attendee_circular_icon"
         android:bottom="@dimen/activity_margin"
         android:drawable="@drawable/ic_people_vector"
         android:left="@dimen/activity_margin"

@@ -11,11 +11,14 @@ import org.fossify.commons.models.PhoneNumber
 import org.fossify.commons.models.SimpleContact
 import org.fossify.commons.models.contacts.Contact
 
-// used for sharing privately stored contacts in Simple Contacts with Simple Dialer, Simple SMS Messenger and Simple Calendar Pro
+// The contacts that Contacts keeps to itself, shared with Phone alone: a permission guards the provider.
 class MyContactsContentProvider {
     companion object {
-        private const val AUTHORITY = "org.fossify.commons.contactsprovider"
-        val CONTACTS_CONTENT_URI = Uri.parse("content://$AUTHORITY/contacts")
+        /** A debug build asks the debug build. */
+        fun contentUri(context: Context): Uri {
+            val contacts = if (context.packageName.endsWith(".debug")) "local.contacts.android.debug" else "local.contacts.android"
+            return Uri.parse("content://$contacts.private/contacts")
+        }
 
         const val FAVORITES_ONLY = "favorites_only"
         const val COL_RAW_ID = "raw_id"
@@ -28,8 +31,7 @@ class MyContactsContentProvider {
 
         fun getSimpleContacts(context: Context, cursor: Cursor?): ArrayList<SimpleContact> {
             val contacts = ArrayList<SimpleContact>()
-            val packageName = context.packageName.removeSuffix(".debug")
-            if (packageName != "org.fossify.phone" && packageName != "org.fossify.messages" && packageName != "org.fossify.calendar") {
+            if (!context.packageName.startsWith("local.phone.")) {
                 return contacts
             }
 
@@ -64,8 +66,7 @@ class MyContactsContentProvider {
 
         fun getContacts(context: Context, cursor: Cursor?): ArrayList<Contact> {
             val contacts = ArrayList<Contact>()
-            val packageName = context.packageName.removeSuffix(".debug")
-            if (packageName != "org.fossify.phone" && packageName != "org.fossify.messages" && packageName != "org.fossify.calendar") {
+            if (!context.packageName.startsWith("local.phone.")) {
                 return contacts
             }
 
