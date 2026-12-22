@@ -59,7 +59,6 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.core.os.bundleOf
 import androidx.core.text.BidiFormatter
 import androidx.exifinterface.media.ExifInterface
-import androidx.loader.content.CursorLoader
 import com.github.ajalt.reprint.core.Reprint
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
@@ -542,7 +541,8 @@ fun Context.getMyContactsCursor(favoritesOnly: Boolean, withPhoneNumbersOnly: Bo
     val getFavoritesOnly = if (favoritesOnly) "1" else "0"
     val getWithPhoneNumbersOnly = if (withPhoneNumbersOnly) "1" else "0"
     val args = arrayOf(getFavoritesOnly, getWithPhoneNumbersOnly)
-    CursorLoader(this, MyContactsContentProvider.contentUri(this), null, null, args, null).loadInBackground()
+    // Not a CursorLoader: it needs a looper, which background threads and receivers do not have
+    contentResolver.query(MyContactsContentProvider.contentUri(this), null, null, args, null)
 } catch (e: Exception) {
     null
 }
