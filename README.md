@@ -1,46 +1,27 @@
-# Commons
-Some helper functions, dialogs, etc. used by multiple Fossify apps.</br>
-For reporting bugs/features that affect multiple apps, please use the <a href="https://github.com/FossifyOrg/General-Discussion">General Discussion</a> repository.
+# Escale commons
 
-## Local development
+The code that Escale's apps made from [Fossify](https://github.com/FossifyOrg) apps share: dialogs, settings
+pages, file work and the look. It is a fork of [Fossify Commons](https://github.com/FossifyOrg/commons), used
+by [Gallery](https://git.disroot.org/souzaricardo/gallery-android) as a submodule and built together with it.
 
-### Publishing to local Maven repository
+What it adds is in `commons/src/main/kotlin/org/fossify/commons/escale/`:
 
-To publish this library to your local Maven repository (`~/.m2/repository`), use:
+- `EscaleLook` reads the palette and the corner size from [Escale](https://git.disroot.org/souzaricardo/escale),
+  keeps the last ones, and falls back to the phone's dynamic colours. `EscaleLookReceiver` hears of changes.
+- `ResourceTable` turns them into Android resources while the app runs, so layouts name `@color/escale_primary`
+  or `@dimen/escale_corner_medium` like any other. The names and their defaults are in
+  `res/values/escale.xml`, which has no variants for night or size: Android would prefer those to the values set
+  at run time.
 
-```bash
-# Publish with a custom version
-./gradlew -PVERSION=1.2.3 publishToMavenLocal
+Colour settings, donation pages, rating prompts and checks for Fossify's own packages are gone. The package names
+stay `org.fossify.commons`, so its fixes can be merged.
 
-# Publish with git commit hash as version
-./gradlew -PVERSION=$(git rev-parse --short HEAD) publishToMavenLocal
-```
+## License
 
-The version can also be set via `VERSION` environment variable.
+GPL-3.0-or-later. See [LICENSE](LICENSE).
 
-### Using locally published build in other apps
+## Credits
 
-1. **Ensure `mavenLocal()` is in the app's repositories** (`settings.gradle.kts`):
-
-   ```kotlin
-   dependencyResolutionManagement {
-       repositories {
-           mavenCentral()
-           google()
-           maven { setUrl("https://jitpack.io") }
-           mavenLocal() // already exists in Fossify app repos
-       }
-   }
-   ```
-
-2. **Update the commons version** in the app's `gradle/libs.versions.toml`:
-
-   ```toml
-   [versions]
-   commons = "1.2.3"  # Use the version you published
-   ```
-
-3. **Sync and build.**
-
-> [!TIP]
-> Gradle resolves dependencies in repository order. Since `mavenLocal()` is listed last, it will only be used if the version isn't found in other repositories. To force using local, use a unique version like `1.2.3-local` or a git commit hash.
+[Fossify Commons](https://github.com/FossifyOrg/commons) (GPL-3.0) by Naveen Singh and everyone who helps, and
+[Simple Commons](https://github.com/SimpleMobileTools/Simple-Commons) (GPL-3.0) by Tibor Kaputa before it.
+[Material Symbols](https://github.com/google/material-design-icons) (Apache-2.0) are the icons.

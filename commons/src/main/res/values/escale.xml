@@ -52,9 +52,7 @@
     <color name="you_bottom_bar_color">@color/escale_surface_container</color>
     <color name="you_neutral_text_color">@color/escale_on_surface</color>
     <color name="you_primary_color">@color/escale_primary</color>
-    <color name="you_primary_dark_color">@color/escale_primary</color>
     <color name="you_dialog_background_color">@color/escale_surface_container_high</color>
-    <color name="you_surface_color">@color/escale_surface_container</color>
     <color name="you_selected_item_background_color">@color/escale_secondary_container</color>
     <color name="you_ripple_color">@color/escale_surface_container_highest</color>
 </resources>

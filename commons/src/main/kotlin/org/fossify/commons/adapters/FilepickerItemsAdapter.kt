@@ -127,7 +127,7 @@ class FilepickerItemsAdapter(
                             .load(itemToLoad)
                             .transition(withCrossFade())
                             .apply(options)
-                            .transform(CenterCrop(), RoundedCorners(cornerRadius))
+                            .transform(CenterCrop(), RoundedCorners(cornerRadius.coerceAtLeast(1)))
                             .into(listItemIcon)
                     }
                 }
