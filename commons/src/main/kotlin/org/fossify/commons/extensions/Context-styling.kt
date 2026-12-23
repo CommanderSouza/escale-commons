@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.res.Configuration
 import android.view.ViewGroup
 import org.fossify.commons.R
+import org.fossify.commons.escale.EscaleSettings
 import org.fossify.commons.views.MyAppCompatCheckbox
 import org.fossify.commons.views.MyAppCompatSpinner
 import org.fossify.commons.views.MyAutoCompleteTextView
@@ -30,6 +31,8 @@ fun Context.getProperStatusBarColor() = getColor(R.color.you_status_bar_color)
 fun Context.getColoredMaterialStatusBarColor() = getColor(R.color.you_status_bar_color)
 
 fun Context.updateTextColors(viewGroup: ViewGroup) {
+    // Escale: every settings screen gets the launcher's grouped rows.
+    if (EscaleSettings.isSettings(viewGroup)) EscaleSettings.group(viewGroup as android.widget.LinearLayout)
     val textColor = getProperTextColor()
     val backgroundColor = getProperBackgroundColor()
     val accentColor = getProperPrimaryColor()
