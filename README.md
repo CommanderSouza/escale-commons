@@ -2,11 +2,11 @@
 
 The code that Escale's apps made from [Fossify](https://github.com/FossifyOrg) apps share: dialogs, settings
 pages, file work and the look. It is a fork of [Fossify Commons](https://github.com/FossifyOrg/commons), used
-by [Gallery](https://git.disroot.org/souzaricardo/gallery-android) as a submodule and built together with it.
+by [Gallery](https://github.com/CommanderSouza/gallery-android) as a submodule and built together with it.
 
 What it adds is in `commons/src/main/kotlin/org/fossify/commons/escale/`:
 
-- `EscaleLook` reads the palette and the corner size from [Escale](https://git.disroot.org/souzaricardo/escale),
+- `EscaleLook` reads the palette and the corner size from [Escale](https://github.com/CommanderSouza/escale),
   keeps the last ones, and falls back to the phone's dynamic colours. `EscaleLookReceiver` hears of changes.
 - `ResourceTable` turns them into Android resources while the app runs, so layouts name `@color/escale_primary`
   or `@dimen/escale_corner_medium` like any other. The names and their defaults are in

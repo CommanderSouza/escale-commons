@@ -33,7 +33,7 @@ class AboutActivity : BaseComposeActivity() {
                     packageName = intent.getStringExtra(APP_PACKAGE_NAME).orEmpty(),
                     showFaq = !faqItems.isNullOrEmpty(),
                     goBack = ::finish,
-                    onSourceClick = { launchViewIntent("https://git.disroot.org/souzaricardo/${repository.lowercase()}-android") },
+                    onSourceClick = { launchViewIntent("https://github.com/CommanderSouza/${repository.lowercase()}-android") },
                     onUpstreamClick = { launchViewIntent("https://github.com/FossifyOrg/$repository") },
                     onFaqClick = {
                         startActivity(page(FAQActivity::class.java).putExtra(APP_FAQ, faqItems))
