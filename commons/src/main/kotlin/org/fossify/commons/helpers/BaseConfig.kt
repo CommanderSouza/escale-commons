@@ -424,7 +424,7 @@ open class BaseConfig(val context: Context) {
         )
         set(showContactFields) = prefs.edit().putInt(SHOW_CONTACT_FIELDS, showContactFields).apply()
     var showDialpadButton: Boolean
-        get() = prefs.getBoolean(SHOW_DIALPAD_BUTTON, true)
+        get() = prefs.getBoolean(SHOW_DIALPAD_BUTTON, false)
         set(showDialpadButton) = prefs.edit().putBoolean(SHOW_DIALPAD_BUTTON, showDialpadButton).apply()
 
     var wasLocalAccountInitialized: Boolean

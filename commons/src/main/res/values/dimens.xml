@@ -14,7 +14,7 @@
     <dimen name="min_radio_checkbox_height">44dp</dimen>
 
     <dimen name="material_dialog_corner_radius">@dimen/escale_corner_extra_large</dimen>
-    <dimen name="material_button_corner_radius">@dimen/escale_corner_extra_large</dimen>
+    <dimen name="material_button_corner_radius">@dimen/escale_corner_medium</dimen>
     <dimen name="social_logo">40dp</dimen>
     <dimen name="color_sample_size">34dp</dimen>
     <dimen name="shortcut_size">64dp</dimen>
