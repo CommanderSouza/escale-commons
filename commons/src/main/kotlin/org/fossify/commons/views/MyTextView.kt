@@ -3,6 +3,7 @@ package org.fossify.commons.views
 import android.content.Context
 import android.util.AttributeSet
 import android.widget.TextView
+import org.fossify.commons.escale.EscaleEmpty
 import org.fossify.commons.extensions.applyFontToTextView
 
 open class MyTextView : TextView {
@@ -20,6 +21,8 @@ open class MyTextView : TextView {
 
     private fun init() {
         if (!isInEditMode) context.applyFontToTextView(this)
+        // Not every screen passes its empty state through updateTextColors.
+        if (!isInEditMode) EscaleEmpty.style(this)
     }
 
     fun setColors(textColor: Int, accentColor: Int, backgroundColor: Int) {

@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.res.Configuration
 import android.view.ViewGroup
 import org.fossify.commons.R
+import org.fossify.commons.escale.EscaleEmpty
+import org.fossify.commons.escale.EscaleFields
 import org.fossify.commons.escale.EscaleSettings
 import org.fossify.commons.views.MyAppCompatCheckbox
 import org.fossify.commons.views.MyAppCompatSpinner
@@ -40,13 +42,13 @@ fun Context.updateTextColors(viewGroup: ViewGroup) {
     val cnt = viewGroup.childCount
     (0 until cnt).map { viewGroup.getChildAt(it) }.forEach {
         when (it) {
-            is MyTextView -> it.setColors(textColor, accentColor, backgroundColor)
+            is MyTextView -> { it.setColors(textColor, accentColor, backgroundColor); EscaleEmpty.style(it) }
             is MyAppCompatSpinner -> it.setColors(textColor, accentColor, backgroundColor)
             is MyCompatRadioButton -> it.setColors(textColor, accentColor, backgroundColor)
             is MyAppCompatCheckbox -> it.setColors(textColor, accentColor, backgroundColor)
             is MyMaterialSwitch -> it.setColors(textColor, accentColor, backgroundColor)
-            is MyEditText -> it.setColors(textColor, accentColor, backgroundColor)
-            is MyAutoCompleteTextView -> it.setColors(textColor, accentColor, backgroundColor)
+            is MyEditText -> { it.setColors(textColor, accentColor, backgroundColor); EscaleFields.style(it) }
+            is MyAutoCompleteTextView -> { it.setColors(textColor, accentColor, backgroundColor); EscaleFields.style(it) }
             is MyFloatingActionButton -> it.setColors(textColor, accentColor, backgroundColor)
             is MySeekBar -> it.setColors(textColor, accentColor, backgroundColor)
             is MyButton -> it.setColors(textColor, accentColor, backgroundColor)

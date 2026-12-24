@@ -11,6 +11,8 @@ import androidx.annotation.StringRes
 val TextView.value: String get() = text.toString().trim()
 
 fun TextView.underlineText() {
+    // Escale: an empty state's link is a button, not underlined text.
+    if (org.fossify.commons.escale.EscaleEmpty.isAction(this)) return
     paintFlags = paintFlags or Paint.UNDERLINE_TEXT_FLAG
 }
 
